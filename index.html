@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>羅浮履歷大翻身｜實戰闖關包</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        scout: {
+                            dark: '#0f172a', // slate-900
+                            green: '#10b981', // emerald-500
+                            orange: '#f59e0b', // amber-500
+                            card: '#1e293b' // slate-800
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #475569;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen pb-20">
+
+    <!-- Header -->
+    <header class="bg-scout-card shadow-lg sticky top-0 z-50 border-b border-slate-700">
+        <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-campground text-scout-green text-xl"></i>
+                <h1 class="font-bold text-lg tracking-wide">履歷大翻身實戰包</h1>
+            </div>
+            <div class="text-xs bg-scout-green/20 text-scout-green px-2 py-1 rounded-full font-bold">
+                11503期專屬
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto p-4 space-y-6 mt-2">
+        
+        <!-- Intro Section -->
+        <section class="text-center space-y-2 fade-in">
+            <h2 class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-scout-green to-scout-orange">
+                把童軍經驗，轉成面試說服力
+            </h2>
+            <p class="text-sm text-slate-400">跟課學習到的心法，拒絕流水帳，解鎖你的職場硬實力！</p>
+        </section>
+
+        <!-- Podcast Module -->
+        <section class="bg-scout-card rounded-2xl p-4 shadow-xl border border-slate-700 fade-in" style="animation-delay: 0.1s;">
+            <div class="flex items-start gap-4">
+                <div class="w-16 h-16 bg-gradient-to-br from-scout-green to-blue-600 rounded-xl flex items-center justify-center shrink-0 shadow-lg">
+                    <i class="fa-solid fa-headphones text-2xl text-white"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex justify-between items-start">
+                        <h3 class="font-bold text-sm text-white">課後保溫 Podcast</h3>
+                        <span class="text-[10px] bg-red-500/20 text-red-400 px-1.5 py-0.5 rounded">Hot</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1 line-clamp-2">阿凱 x 小雅：童軍履歷大翻身！精華複習，面試穩的啦！</p>
+                    
+                    <!-- 語音播放器 UI -->
+                    <audio id="podcast-audio" src="0426.m4a" preload="metadata"></audio>
+                    <button id="play-btn" onclick="toggleAudio()" class="mt-3 w-full bg-slate-700 hover:bg-scout-green transition-colors text-white text-xs font-bold py-2.5 rounded-lg flex items-center justify-center gap-2 shadow-md">
+                        <i class="fa-solid fa-play" id="play-icon"></i> <span id="play-text">立即收聽精華</span>
+                    </button>
+                    
+                    <!-- 播放進度條 -->
+                    <div class="w-full bg-slate-800 rounded-full h-1.5 mt-3 overflow-hidden cursor-pointer" onclick="seekAudio(event)" id="progress-container">
+                        <div class="bg-scout-green h-full rounded-full w-0 transition-all duration-75" id="progress-bar"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-slate-500 mt-1 font-mono">
+                        <span id="time-current">0:00</span>
+                        <span id="time-total">0:00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task 1: 50字自我定位 -->
+        <section id="task1-container" class="bg-scout-card rounded-2xl shadow-xl border border-slate-700 overflow-hidden fade-in" style="animation-delay: 0.2s;">
+            <div class="bg-slate-800 px-4 py-3 border-b border-slate-700 flex justify-between items-center cursor-pointer" onclick="toggleTask('task1')">
+                <h3 class="font-bold text-scout-orange"><i class="fa-solid fa-flag mr-2"></i>任務一：50字專業自我定位</h3>
+                <i class="fa-solid fa-chevron-down text-slate-400 transition-transform" id="task1-icon"></i>
+            </div>
+            
+            <div id="task1-content" class="p-4 space-y-4">
+                <div class="bg-slate-900 p-3 rounded-lg text-sm text-slate-300 border border-slate-700">
+                    <p class="mb-2"><span class="text-scout-green font-bold">我是</span> _____ [背景/科系/現職]</p>
+                    <p class="mb-2"><span class="text-scout-green font-bold">我擅長</span> _____ [1-2項具體能力]</p>
+                    <p class="mb-2"><span class="text-scout-green font-bold">在童軍中，我曾負責</span> _____ [具體專案]</p>
+                    <p><span class="text-scout-green font-bold">這讓我具備了</span> _____ [職場特質/解決問題的能力]</p>
+                </div>
+                
+                <textarea id="task1-input" rows="4" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-scout-green focus:ring-1 focus:ring-scout-green custom-scrollbar" placeholder="請在此寫下你的 50 字定位初稿..."></textarea>
+                
+                <button onclick="submitDraft('task1')" class="w-full bg-scout-green hover:bg-emerald-600 text-white font-bold py-3 rounded-lg shadow-lg transition-all active:scale-95">
+                    提交初稿，開啟檢核
+                </button>
+
+                <!-- Self Reflection UI (Hidden initially) -->
+                <div id="task1-reflection" class="hidden mt-6 space-y-4 border-t border-slate-700 pt-4">
+                    <div id="task1-feedback-box" class="rounded-xl p-4 border transition-colors duration-300">
+                        <h4 id="task1-feedback-title" class="font-bold text-sm mb-2 flex items-center gap-2"></h4>
+                        <p id="task1-feedback-text" class="text-sm text-slate-300"></p>
+                    </div>
+                    <button id="task1-next-btn" onclick="unlockNext('task2')" class="hidden w-full bg-scout-orange hover:bg-amber-600 text-white font-bold py-2 rounded-lg shadow-lg transition-all active:scale-95 mt-2">
+                        解鎖下一關 <i class="fa-solid fa-arrow-down ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task 2: 黃金淬鍊公式 -->
+        <section id="task2-container" class="bg-scout-card rounded-2xl shadow-xl border border-slate-700 overflow-hidden fade-in opacity-50" style="animation-delay: 0.3s;">
+            <div class="bg-slate-800 px-4 py-3 border-b border-slate-700 flex justify-between items-center cursor-pointer" onclick="toggleTask('task2')">
+                <h3 class="font-bold text-scout-orange"><i class="fa-solid fa-filter mr-2"></i>任務二：What/Why/How/Proof</h3>
+                <i class="fa-solid fa-chevron-down text-slate-400 transition-transform" id="task2-icon"></i>
+            </div>
+            
+            <div id="task2-content" class="p-4 space-y-4 hidden">
+                <p class="text-sm text-slate-300">永遠不要讓 HR 自己猜你的價值！請挑選一段童軍經歷，用黃金公式轉譯。</p>
+                
+                <div class="space-y-3">
+                    <input type="text" id="task2-what" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-3 text-sm text-white focus:border-scout-green" placeholder="What (經歷)：辦理百人露營活動...">
+                    <input type="text" id="task2-why" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-3 text-sm text-white focus:border-scout-green" placeholder="Why (目的)：為確保器材調度順利...">
+                    <input type="text" id="task2-how" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-3 text-sm text-white focus:border-scout-green" placeholder="How (行動)：建立標準化裝備清單與盤點流程...">
+                    <input type="text" id="task2-proof" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-3 text-sm text-white focus:border-scout-green" placeholder="Proof (證明)：提升了20%發裝效率，零遺失...">
+                </div>
+                
+                <button onclick="submitDraft('task2')" class="w-full bg-scout-green hover:bg-emerald-600 text-white font-bold py-3 rounded-lg shadow-lg transition-all active:scale-95">
+                    產生經歷條列句，開啟檢核
+                </button>
+
+                <!-- Self Reflection UI -->
+                <div id="task2-reflection" class="hidden mt-6 space-y-4 border-t border-slate-700 pt-4">
+                    
+                    <div id="task2-feedback-box" class="rounded-xl p-4 border transition-colors duration-300">
+                        <h4 id="task2-feedback-title" class="font-bold text-sm mb-2 flex items-center gap-2"></h4>
+                        <p id="task2-feedback-text" class="text-sm text-slate-300"></p>
+                    </div>
+                    <button id="task2-next-btn" onclick="unlockNext('task3')" class="hidden w-full bg-scout-orange hover:bg-amber-600 text-white font-bold py-2 rounded-lg shadow-lg transition-all active:scale-95 mt-2">
+                        解鎖下一關 <i class="fa-solid fa-arrow-down ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task 3: STAR 實戰句型 -->
+        <section id="task3-container" class="bg-scout-card rounded-2xl shadow-xl border border-slate-700 overflow-hidden fade-in opacity-50" style="animation-delay: 0.4s;">
+            <div class="bg-slate-800 px-4 py-3 border-b border-slate-700 flex justify-between items-center cursor-pointer" onclick="toggleTask('task3')">
+                <h3 class="font-bold text-scout-orange"><i class="fa-solid fa-star mr-2"></i>任務三：STAR 萬用實戰句型</h3>
+                <i class="fa-solid fa-chevron-down text-slate-400 transition-transform" id="task3-icon"></i>
+            </div>
+            
+            <div id="task3-content" class="p-4 space-y-4 hidden">
+                <div class="bg-slate-900 p-3 rounded-lg text-xs text-slate-300 border border-slate-700 space-y-2">
+                    <p><span class="inline-block w-6 text-center font-bold text-amber-500">S</span> 情境：交代背景與挑戰 (20%)</p>
+                    <p><span class="inline-block w-6 text-center font-bold text-amber-500">T</span> 任務：當時的具體角色 (10%)</p>
+                    <p><span class="inline-block w-6 text-center font-bold text-scout-green">A</span> 行動：你怎麼想、怎麼做 (50%) <span class="text-[10px] bg-scout-green/20 text-scout-green px-1 rounded">核心</span></p>
+                    <p><span class="inline-block w-6 text-center font-bold text-amber-500">R</span> 結果：具體成效或覆盤 (20%)</p>
+                </div>
+                
+                <textarea id="task3-input" rows="5" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-scout-green focus:ring-1 focus:ring-scout-green custom-scrollbar" placeholder="套用句型：當時在 [S] 下，我的任務是 [T]，為了合理解決，我採取了 [A: 具體做法1, 2]，最後達成了 [R]..."></textarea>
+                
+                <button onclick="submitDraft('task3')" class="w-full bg-scout-green hover:bg-emerald-600 text-white font-bold py-3 rounded-lg shadow-lg transition-all active:scale-95">
+                    模擬面試回答，開啟檢核
+                </button>
+
+                <!-- Self Reflection UI -->
+                <div id="task3-reflection" class="hidden mt-6 space-y-4 border-t border-slate-700 pt-4">
+                    <div id="task3-feedback-box" class="rounded-xl p-4 border transition-colors duration-300">
+                        <h4 id="task3-feedback-title" class="font-bold text-sm mb-2 flex items-center gap-2"></h4>
+                        <p id="task3-feedback-text" class="text-sm text-slate-300"></p>
+                    </div>
+                    
+                    <div id="task3-success" class="hidden text-center p-4 bg-gradient-to-br from-scout-green to-blue-600 rounded-xl shadow-lg border border-white/10 fade-in mt-4">
+                        <h3 class="text-xl font-black text-white tracking-widest mb-2">闖關成功！</h3>
+                        <p class="text-sm text-blue-100">「童軍精神淬鍊出的軟實力，就是你進入職場最強大的硬武器。」</p>
+                        <p class="text-xs text-white/70 mt-3">— 準備好你的履歷，我們職場見！</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // UI Interaction Logic
+        function toggleTask(taskId) {
+            const content = document.getElementById(`${taskId}-content`);
+            const icon = document.getElementById(`${taskId}-icon`);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+                // Remove opacity class if it's the first time opening
+                document.getElementById(`${taskId}-container`).classList.remove('opacity-50');
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function submitDraft(taskId) {
+            const reflectionUI = document.getElementById(`${taskId}-reflection`);
+            const feedbackBox = document.getElementById(`${taskId}-feedback-box`);
+            const feedbackTitle = document.getElementById(`${taskId}-feedback-title`);
+            const feedbackText = document.getElementById(`${taskId}-feedback-text`);
+            const nextBtn = document.getElementById(`${taskId}-next-btn`);
+            
+            reflectionUI.classList.remove('hidden');
+            reflectionUI.classList.add('fade-in');
+            
+            let isPass = false;
+            let titleHTML = '';
+            let textHTML = '';
+            
+            // 任務一：字數與完整度判定
+            if (taskId === 'task1') {
+                const val = document.getElementById('task1-input').value.trim();
+                if (val.length === 0) {
+                    titleHTML = '<i class="fa-solid fa-triangle-exclamation text-red-500"></i> HR 嚴格檢核：退件';
+                    textHTML = '請勿交白卷！先試著填寫你的 50 字定位。';
+                } else if (val.length < 20) {
+                    titleHTML = '<i class="fa-solid fa-triangle-exclamation text-red-500"></i> HR 嚴格檢核：內容過短';
+                    textHTML = `目前字數：${val.length} 字。太短了！這無法完整表達你的價值，請多補充你的「具體能力」或「專案成果」。`;
+                } else if (val.length > 120) {
+                    titleHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-500"></i> HR 嚴格檢核：內容冗長';
+                    textHTML = `目前字數：${val.length} 字。太長了！HR 只有 10 秒鐘看履歷，請精簡到 50-80 字左右，句點要俐落。`;
+                } else {
+                    isPass = true;
+                    titleHTML = '<i class="fa-solid fa-circle-check text-scout-green"></i> HR 嚴格檢核：過關！';
+                    textHTML = `字數完美（${val.length} 字）！這段定位清楚俐落，拒絕了假大空，請將它保存為履歷的個人摘要。`;
+                }
+            } 
+            // 任務二：量化數據 (Proof) 判定
+            else if (taskId === 'task2') {
+                const w = document.getElementById('task2-what').value.trim();
+                const y = document.getElementById('task2-why').value.trim();
+                const h = document.getElementById('task2-how').value.trim();
+                const p = document.getElementById('task2-proof').value.trim();
+                
+                if (!w || !y || !h || !p) {
+                    titleHTML = '<i class="fa-solid fa-triangle-exclamation text-red-500"></i> HR 嚴格檢核：資料不全';
+                    textHTML = '請務必填寫 What (經歷)、Why (目的)、How (行動) 與 Proof (證明) 欄位，缺一不可！';
+                } else if (!/\d|%/.test(p)) {
+                    titleHTML = '<i class="fa-solid fa-triangle-exclamation text-red-500"></i> HR 嚴格檢核：缺乏量化數據';
+                    textHTML = '【致命傷】你的 Proof (證明) 缺乏具體數字！請補上量化數據（例如：提升20%、管理50人、0失誤），否則只是空話。';
+                } else {
+                    isPass = true;
+                    titleHTML = '<i class="fa-solid fa-circle-check text-scout-green"></i> HR 嚴格檢核：戰力滿點！';
+                    textHTML = '太棒了！你的經歷包含了具體的量化數據，這就是最強的職場戰力證明，流水帳已成功消除！';
+                }
+            } 
+            // 任務三：STAR 行動佔比判定
+            else if (taskId === 'task3') {
+                const val = document.getElementById('task3-input').value.trim();
+                if (val.length < 30) {
+                    titleHTML = '<i class="fa-solid fa-triangle-exclamation text-red-500"></i> HR 嚴格檢核：細節不足';
+                    textHTML = '故事太短囉！面試官最在乎的是你的 A(行動)。請多描述「你當時怎麼想？」、「具體採取了什麼步驟？」';
+                } else if (!/(溝通|協調|建立|規劃|解決|優化|執行|處理|分配|帶領|優化|整合)/.test(val) && val.length < 60) {
+                    titleHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-500"></i> HR 嚴格檢核：缺乏行動關鍵字';
+                    textHTML = '你的故事似乎缺乏具體的行動展現。試著加入「我主動溝通...」、「我重新規劃...」這類展現解決問題能力的動詞描述。';
+                } else {
+                    isPass = true;
+                    titleHTML = '<i class="fa-solid fa-star text-scout-orange"></i> 面試官大聲稱讚：完美命中！';
+                    textHTML = '這個 STAR 故事非常有說服力！你的行動與結果交代得很清楚，完美避開了把面試當聊天的地雷！';
+                }
+            }
+
+            // 更新 UI 狀態
+            feedbackTitle.innerHTML = titleHTML;
+            feedbackText.innerHTML = textHTML;
+            
+            if (isPass) {
+                feedbackBox.className = 'rounded-xl p-4 border bg-scout-green/10 border-scout-green/30 fade-in';
+                if (nextBtn) nextBtn.classList.remove('hidden');
+                
+                if (taskId === 'task3') {
+                    document.getElementById('task3-success').classList.remove('hidden');
+                }
+            } else {
+                feedbackBox.className = 'rounded-xl p-4 border bg-red-900/20 border-red-500/30 fade-in';
+                if (nextBtn) nextBtn.classList.add('hidden');
+                if (taskId === 'task3') {
+                    document.getElementById('task3-success').classList.add('hidden');
+                }
+            }
+            
+            // 稍微滾動讓學員看到回饋
+            setTimeout(() => {
+                reflectionUI.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 50);
+        }
+
+        function unlockNext(nextTaskId) {
+            const nextContainer = document.getElementById(`${nextTaskId}-container`);
+            if (nextContainer) {
+                nextContainer.classList.remove('opacity-50');
+                toggleTask(nextTaskId);
+                setTimeout(() => {
+                    nextContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+        }
+
+        // Initialize: Open Task 1 by default
+        document.addEventListener('DOMContentLoaded', () => {
+            toggleTask('task1');
+        });
+
+        // 語音播放器邏輯 (Audio Player Logic)
+        const audio = document.getElementById('podcast-audio');
+        const playIcon = document.getElementById('play-icon');
+        const playText = document.getElementById('play-text');
+        const progressBar = document.getElementById('progress-bar');
+        const progressContainer = document.getElementById('progress-container');
+        const timeCurrent = document.getElementById('time-current');
+        const timeTotal = document.getElementById('time-total');
+
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play();
+                playIcon.classList.remove('fa-play');
+                playIcon.classList.add('fa-pause');
+                playText.innerText = '暫停播放';
+                document.getElementById('play-btn').classList.add('bg-scout-green');
+                document.getElementById('play-btn').classList.remove('bg-slate-700');
+            } else {
+                audio.pause();
+                playIcon.classList.remove('fa-pause');
+                playIcon.classList.add('fa-play');
+                playText.innerText = '繼續收聽';
+                document.getElementById('play-btn').classList.add('bg-slate-700');
+                document.getElementById('play-btn').classList.remove('bg-scout-green');
+            }
+        }
+
+        audio.addEventListener('timeupdate', () => {
+            if (!isNaN(audio.duration)) {
+                const progressPercent = (audio.currentTime / audio.duration) * 100;
+                progressBar.style.width = `${progressPercent}%`;
+                timeCurrent.innerText = formatTime(audio.currentTime);
+            }
+        });
+
+        audio.addEventListener('loadedmetadata', () => {
+            timeTotal.innerText = formatTime(audio.duration);
+        });
+
+        audio.addEventListener('ended', () => {
+            playIcon.classList.remove('fa-pause');
+            playIcon.classList.add('fa-play');
+            playText.innerText = '重新收聽';
+            progressBar.style.width = '0%';
+            timeCurrent.innerText = '0:00';
+            document.getElementById('play-btn').classList.add('bg-slate-700');
+            document.getElementById('play-btn').classList.remove('bg-scout-green');
+        });
+
+        function seekAudio(e) {
+            if (isNaN(audio.duration)) return;
+            const width = progressContainer.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audio.duration;
+            audio.currentTime = (clickX / width) * duration;
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return "0:00";
+            const min = Math.floor(seconds / 60);
+            const sec = Math.floor(seconds % 60);
+            return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+    </script>
+</body>
+</html>
